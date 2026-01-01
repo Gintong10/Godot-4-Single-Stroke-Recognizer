@@ -1,0 +1,49 @@
+[gd_scene load_steps=3 format=3 uid="uid://ctiim2p5xvpvx"]
+
+[ext_resource type="Script" uid="uid://cidhtht3f76wj" path="res://1_recognizer/gesture_node.gd" id="3_lnu2h"]
+
+[sub_resource type="GDScript" id="GDScript_vtaks"]
+script/source = "extends Control
+
+@onready var label: Label = %Label
+@onready var gesture_node: GestureNode = %GestureNode
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	gesture_node.gesture_classified.connect(on_gesture_classified)
+
+
+func on_gesture_classified(gesture_name : StringName, _positon : Vector2):
+	label.text = gesture_name
+"
+
+[node name="Game" type="Node2D"]
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_vtaks")
+
+[node name="MarginContainer" type="MarginContainer" parent="Control"]
+layout_mode = 1
+theme_override_constants/margin_top = 50
+
+[node name="Label" type="Label" parent="Control/MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 32
+text = "Gesture"
+
+[node name="GestureNode" type="Node2D" parent="Control"]
+unique_name_in_owner = true
+script = ExtResource("3_lnu2h")
+gesture_name = &"square"
+gesture_filename = "square"
+line_color = Color(1, 1, 1, 1)
